@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Certificación de Spring Boot (50 Preguntas)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .question-block {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .question-block:last-child {
+            border-bottom: none;
+        }
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .option:hover {
+            background-color: #e9ecef;
+        }
+        .option input[type="radio"] {
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none; /* Oculto por defecto */
+        }
+        .feedback .rationale {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 4px solid;
+            border-radius: 4px;
+        }
+        .feedback .rationale.correct {
+            background-color: #e8f5e9;
+            border-color: #4CAF50;
+            font-weight: bold;
+        }
+        .feedback .rationale.incorrect {
+            background-color: #ffebed;
+            border-color: #f44336;
+        }
+        .feedback .rationale-text {
+             font-style: italic;
+             font-size: 0.9em;
+             color: #555;
+             margin-top: 5px;
+             display: block;
+        }
+        .reveal-btn {
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background-color 0.2s;
+        }
+        .reveal-btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Cuestionario de Certificación de Spring Boot</h1>
+        <div id="quiz"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+              "question": "¿Cuál es el propósito principal de la anotación `@SpringBootApplication`?",
+              "options": [
+                "Define explícitamente todos los beans que se utilizarán en la aplicación.",
+                "Es una anotación de conveniencia que agrega `@Configuration`, `@EnableAutoConfiguration` y `@ComponentScan`.",
+                "Solo se usa para configurar el perfil de la aplicación, como 'dev' o 'prod'.",
+                "Inicia un servidor de aplicaciones web embebido como Tomcat."
+              ],
+              "correct": 1,
+              "rationales": [
+                "Esta anotación habilita la configuración automática y el escaneo de componentes, en lugar de requerir la definición explícita de cada bean.",
+                "Correcto. Combina estas tres anotaciones con su configuración predeterminada, simplificando la configuración inicial de una aplicación Spring Boot.",
+                "La configuración de perfiles se realiza a través de la propiedad `spring.profiles.active` o la anotación `@Profile`, no con `@SpringBootApplication`.",
+                "Si bien la auto-configuración puede iniciar un servidor embebido si está en el classpath, la anotación en sí misma no es la única responsable de esta acción."
+              ]
+            },
+            {
+              "question": "¿Qué dependencia 'starter' de Spring Boot se usa comúnmente para crear aplicaciones web RESTful?",
+              "options": [
+                "`spring-boot-starter-data-jpa`",
+                "`spring-boot-starter-security`",
+                "`spring-boot-starter-web`",
+                "`spring-boot-starter-test`"
+              ],
+              "correct": 2,
+              "rationales": [
+                "Este starter se utiliza para la persistencia de datos con JPA, no directamente para la creación de servicios web.",
+                "Este starter se enfoca en agregar características de autenticación y autorización a la aplicación.",
+                "Correcto. Este starter incluye todo lo necesario para crear aplicaciones web, incluyendo Spring MVC, REST y un servidor Tomcat embebido por defecto.",
+                "Este starter proporciona las dependencias necesarias para escribir pruebas, no para construir la aplicación web en sí."
+              ]
+            },
+            {
+              "question": "En Spring Boot, ¿cómo se puede externalizar la configuración de la aplicación?",
+              "options": [
+                "Únicamente a través de un archivo XML llamado `beans.xml`.",
+                "Codificando los valores directamente en las clases de servicio.",
+                "Mediante archivos como `application.properties` o `application.yml`.",
+                "Solo se puede configurar a través de variables de entorno del sistema."
+              ],
+              "correct": 2,
+              "rationales": [
+                "Aunque Spring Framework admite la configuración XML, Spring Boot favorece la configuración basada en Java y archivos de propiedades.",
+                "Esto es una mala práctica, ya que dificulta la modificación de la configuración sin recompilar el código.",
+                "Correcto. Spring Boot carga automáticamente las propiedades de estos archivos, permitiendo una fácil gestión de la configuración externa.",
+                "Si bien las variables de entorno son una forma de externalizar la configuración, no son la única ni la más común. Los archivos de propiedades son ampliamente utilizados."
+              ]
+            },
+            {
+              "question": "¿Para qué se utiliza principalmente Spring Boot Actuator?",
+              "options": [
+                "Para interactuar con bases de datos relacionales.",
+                "Para monitorear y gestionar una aplicación en producción.",
+                "Para crear interfaces de usuario con Thymeleaf o JSP.",
+                "Para definir la lógica de negocio principal de la aplicación."
+              ],
+              "correct": 1,
+              "rationales": [
+                "La interacción con bases de datos se gestiona con Spring Data, no con Actuator.",
+                "Correcto. Actuator expone endpoints para verificar la salud de la aplicación, métricas, información del entorno y más.",
+                "Esto se relaciona con la capa de vista de una aplicación web, no con las funciones de Actuator.",
+                "La lógica de negocio se implementa en componentes y servicios, no se gestiona con Actuator."
+              ]
+            },
+            {
+              "question": "¿Cuál de las siguientes afirmaciones sobre la auto-configuración de Spring Boot es cierta?",
+              "options": [
+                "Intenta configurar automáticamente tu aplicación Spring basándose en las dependencias JAR que has añadido.",
+                "Reemplaza la necesidad de tener un archivo `application.properties`.",
+                "Requiere que el desarrollador especifique manually cada bean de configuración.",
+                "Solo funciona para aplicaciones que no se conectan a una base de datos."
+              ],
+              "correct": 0,
+              "rationales": [
+                "Correcto. Por ejemplo, si detecta `spring-boot-starter-web` en el classpath, configurará automáticamente Spring MVC y un servidor embebido.",
+                "La auto-configuración y los archivos de propiedades trabajan juntos. La auto-configuración establece valores predeterminados que pueden ser sobrescritos en `application.properties`.",
+                "El propósito de la auto-configuración es precisamente evitar la necesidad de configuración manual y explícita para componentes comunes.",
+                "La auto-configuración es especialmente potente para configurar fuentes de datos, detectando una base de datos como H2 en el classpath y configurándola automáticamente."
+              ]
+            },
+            {
+              "question": "¿Qué anotación se utiliza para crear un endpoint REST que devuelve JSON directamente?",
+              "options": [
+                "`@Controller`",
+                "`@Service`",
+                "`@RestController`",
+                "`@Repository`"
+              ],
+              "correct": 2,
+              "rationales": [
+                "Esta anotación marca una clase como un controlador de Spring, pero generalmente se usa para devolver vistas, no cuerpos de respuesta JSON directamente.",
+                "Marca una clase como un servicio en la capa de negocio, no está relacionada con la creación de endpoints web.",
+                "Correcto. Esta es una anotación de conveniencia que combina `@Controller` y `@ResponseBody`, indicando que todos los métodos en la clase escribirán en el cuerpo de la respuesta.",
+                "Marca una clase como un repositorio en la capa de acceso a datos, no para endpoints web."
+              ]
+            },
+            {
+              "question": "¿Cómo se activa un perfil específico en una aplicación Spring Boot?",
+              "options": [
+                "Añadiendo la anotación `@EnableProfile` a la clase principal.",
+                "Estableciendo la propiedad `spring.profiles.active` en `application.properties`.",
+                "Creando un archivo llamado `profile.properties`.",
+                "Usando la anotación `@Component(\"nombre_del_perfil\")`."
+              ],
+              "correct": 1,
+              "rationales": [
+                "No existe una anotación `@EnableProfile`. Los perfiles se activan mediante propiedades de configuración.",
+                "Correcto. Esta es una de las formas estándar de especificar qué perfiles deben estar activos al iniciar la aplicación.",
+                "Los perfiles se definen en los archivos de propiedades estándar utilizando una convención de nomenclatura como `application-{profile}.properties`.",
+                "La anotación `@Component` se usa para la detección de beans, no para activar perfiles de configuración."
+              ]
+            },
+            {
+              "question": "Por defecto, ¿qué servidor web embebido utiliza `spring-boot-starter-web`?",
+              "options": [
+                "Jetty",
+                "Undertow",
+                "WebSphere",
+                "Tomcat"
+              ],
+              "correct": 3,
+              "rationales": [
+                "Jetty es una alternativa, pero no es el servidor web embebido que se incluye por defecto.",
+                "Undertow es otra alternativa de alto rendimiento, pero tampoco es la opción predeterminada.",
+                "WebSphere es un servidor de aplicaciones completo, no un servidor web ligero embebido que Spring Boot use por defecto.",
+                "Correcto. Spring Boot Starter Web incluye y configura automáticamente un servidor Tomcat embebido por defecto."
+              ]
+            },
+            {
+              "question": "¿Cuál es el propósito principal de los 'starters' de Spring Boot?",
+              "options": [
+                "Proporcionar un conjunto de descriptores de dependencia convenientes para incluir en tu aplicación.",
+                "Son ejecutables que inician la aplicación Spring Boot desde la línea de comandos.",
+                "Definen la estructura de paquetes base para la aplicación.",
+                "Generan automáticamente código de controlador y servicio."
+              ],
+              "correct": 0,
+              "rationales": [
+                "Correcto. Los starters agrupan un conjunto de dependencias comunes y transitivas, simplificando la configuración de la compilación y la gestión de dependencias.",
+                "La aplicación se inicia a través de su método `main`, no directamente a través de los starters.",
+                "La estructura de paquetes es una convención que el desarrollador sigue, no es algo impuesto por las dependencias starter.",
+                "Los starters gestionan dependencias; no generan código fuente de la aplicación."
+              ]
+            },
+            {
+              "question": "¿Qué anotación se utiliza para indicar que una prueba debe cargar el contexto completo de la aplicación Spring Boot?",
+              "options": [
+                "`@WebMvcTest`",
+                "`@DataJpaTest`",
+                "`@SpringBootTest`",
+                "`@ContextConfiguration`"
+              ],
+              "correct": 2,
+              "rationales": [
+                "Esta anotación se usa para probar la capa de Spring MVC y carga solo una parte del contexto, no toda la aplicación.",
+                "Esta anotación se enfoca en probar la capa de persistencia con JPA y, de manera similar, carga una porción especializada del contexto.",
+                "Correcto. Esta anotación le dice a Spring Boot que busque una clase de configuración principal (una con `@SpringBootApplication`) y la use para iniciar un contexto de aplicación Spring completo.",
+                "Esta es una anotación del framework de pruebas de Spring, pero `@SpringBootTest` es la forma idiomática y más poderosa de hacerlo en una aplicación Spring Boot."
+              ]
+            },
+            {
+                "question": "¿Qué es Spring Boot DevTools y para qué se utiliza?",
+                "options": [
+                    "Una herramienta para diseñar bases de datos visualmente.",
+                    "Un conjunto de herramientas que mejoran la experiencia de desarrollo, como reinicios automáticos.",
+                    "Un plugin de Maven para empaquetar la aplicación en un archivo WAR.",
+                    "Una biblioteca para crear clientes de línea de comandos."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "DevTools no tiene funcionalidades de diseño visual de bases de datos.",
+                    "Correcto. Proporciona características como reinicio automático de la aplicación, recarga en vivo en el navegador y valores predeterminados de configuración sensibles para el desarrollo.",
+                    "El empaquetado es gestionado por el plugin de Spring Boot para Maven o Gradle, no por DevTools.",
+                    "Para eso se utilizaría Spring Shell, no DevTools."
+                ]
+            },
+            {
+                "question": "¿Cuál es la diferencia entre `@Component`, `@Service`, `@Controller` y `@Repository`?",
+                "options": [
+                    "No hay ninguna diferencia funcional; son solo para legibilidad.",
+                    "Son estereotipos para diferentes capas de la aplicación: lógica de negocio, presentación y acceso a datos.",
+                    "`@Controller` es para aplicaciones web, las otras son para aplicaciones de consola.",
+                    "Solo `@Component` permite la inyección de dependencias."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Aunque todas marcan una clase para ser detectada por el escaneo de componentes, sí tienen diferencias semánticas y a veces funcionales (especialmente `@Repository` con la traducción de excepciones).",
+                    "Correcto. `@Service` es para la capa de servicio, `@Controller` para la de presentación, y `@Repository` para la de persistencia, lo que ayuda a organizar la aplicación y puede habilitar comportamientos específicos del framework.",
+                    "Todas estas anotaciones se pueden usar en una aplicación web. La distinción es por capa arquitectónica, no por tipo de aplicación.",
+                    "Todas estas anotaciones son una especialización de `@Component`, por lo que todas son candidatas para la inyección de dependencias."
+                ]
+            },
+            {
+                "question": "¿Cómo puedes excluir una clase de la auto-configuración?",
+                "options": [
+                    "Usando el atributo `exclude` en la anotación `@SpringBootApplication`.",
+                    "Eliminando la dependencia del archivo pom.xml o build.gradle.",
+                    "Anotando la clase con `@Ignore`.",
+                    "Creando un bean con el mismo nombre para sobrescribirla."
+                ],
+                "correct": 0,
+                "rationales": [
+                    "Correcto. Puedes especificar la clase de auto-configuración que deseas excluir, por ejemplo: `@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})`.",
+                    "Esto deshabilitaría toda la funcionalidad relacionada con esa dependencia, no solo una clase de auto-configuración específica.",
+                    "La anotación `@Ignore` se usa en frameworks de prueba como JUnit para saltarse un test, no tiene efecto en la auto-configuración de Spring Boot.",
+                    "Aunque definir tu propio bean puede sobrescribir el bean auto-configurado, no excluye la clase de configuración en sí misma, que podría configurar otros beans."
+                ]
+            },
+            {
+                "question": "¿Qué anotación se utiliza para inyectar valores desde `application.properties` en un campo de una clase?",
+                "options": [
+                    "`@Autowired`",
+                    "`@Inject`",
+                    "`@Value`",
+                    "`@Property`"
+                ],
+                "correct": 2,
+                "rationales": [
+                    "`@Autowired` se usa para inyectar beans (objetos gestionados por Spring), no valores de propiedades simples.",
+                    "Similar a `@Autowired`, `@Inject` (de la especificación JSR-330) se usa para la inyección de dependencias de objetos, no de propiedades.",
+                    "Correcto. Se utiliza con una expresión de propiedad, como `@Value(\"${mi.propiedad}\")`, para inyectar un valor desde el entorno de Spring.",
+                    "No existe una anotación estándar `@Property` en Spring para este propósito."
+                ]
+            },
+            {
+                "question": "En Spring Boot Actuator, ¿qué endpoint se utiliza para comprobar la salud de la aplicación?",
+                "options": [
+                    "`/info`",
+                    "`/metrics`",
+                    "`/health`",
+                    "`/env`"
+                ],
+                "correct": 2,
+                "rationales": [
+                    "El endpoint `/info` muestra información general de la aplicación, que es configurable por el desarrollador, pero no indica el estado de salud.",
+                    "El endpoint `/metrics` proporciona métricas detalladas como uso de memoria y CPU, pero el estado de salud agregado se encuentra en otro endpoint.",
+                    "Correcto. Este endpoint proporciona información sobre el estado de la aplicación, agregando el estado de varios componentes como la base de datos, el espacio en disco, etc.",
+                    "El endpoint `/env` muestra las propiedades del entorno de la aplicación, no su estado de salud."
+                ]
+            },
+            {
+                "question": "¿Cuál es el orden de precedencia para cargar propiedades en Spring Boot?",
+                "options": [
+                    "Archivo JAR empaquetado, variables de entorno, archivo de propiedades externo.",
+                    "Argumentos de línea de comandos, variables de entorno, archivo de propiedades externo, archivo de propiedades empaquetado.",
+                    "Solo importa el archivo `application.properties` dentro del JAR.",
+                    "Variables de entorno, archivo de propiedades empaquetado, argumentos de línea de comandos."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "El orden es casi al revés; las fuentes externas suelen tener mayor precedencia para permitir la anulación de la configuración empaquetada.",
+                    "Correcto. Las fuentes más específicas (como los argumentos de línea de comandos) tienen mayor precedencia sobre las menos específicas (como los archivos empaquetados).",
+                    "Spring Boot tiene un sistema de externalización de configuración muy flexible con un orden de precedencia bien definido para múltiples fuentes.",
+                    "Los argumentos de línea de comandos tienen una de las mayores precedencias, por encima de las variables de entorno."
+                ]
+            },
+            {
+                "question": "¿Qué hace la anotación `@EnableAutoConfiguration`?",
+                "options": [
+                    "Obliga al desarrollador a definir explícitamente cada bean.",
+                    "Activa el mecanismo de auto-configuración de Spring Boot.",
+                    "Habilita el escaneo de componentes en el paquete actual.",
+                    "Importa automáticamente todas las clases de un paquete específico."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Hace lo contrario; intenta adivinar y configurar los beans que probablemente necesites.",
+                    "Correcto. Le dice a Spring Boot que comience a agregar beans basados en la configuración del classpath, otros beans y varias configuraciones de propiedades.",
+                    "Esa es la función de `@ComponentScan`, no de `@EnableAutoConfiguration`.",
+                    "No importa clases directamente, sino que activa clases de configuración basadas en ciertas condiciones."
+                ]
+            },
+            {
+                "question": "¿Para qué sirve `spring-boot-starter-parent`?",
+                "options": [
+                    "Es una dependencia que incluye todas las demás dependencias starter.",
+                    "Proporciona valores predeterminados útiles para la configuración de Maven y la gestión de dependencias.",
+                    "Es la clase principal desde la que debe heredar tu clase de aplicación.",
+                    "Activa la seguridad por defecto en una aplicación Spring Boot."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "No incluye todas las starters, sino que proporciona una gestión de dependencias y configuración de plugins centralizada.",
+                    "Correcto. Define versiones para las dependencias (para que no tengas que hacerlo tú), configura el plugin de Spring Boot y establece configuraciones de compilación predeterminadas.",
+                    "Es un POM padre en Maven, no una clase base en Java.",
+                    "La seguridad se activa al incluir `spring-boot-starter-security`, no a través del POM padre."
+                ]
+            },
+            {
+                "question": "¿Qué es un `fat JAR` (o JAR ejecutable) en el contexto de Spring Boot?",
+                "options": [
+                    "Un archivo JAR que ha sido ofuscado para proteger el código.",
+                    "Un archivo JAR que contiene el código de la aplicación, junto con todas sus dependencias.",
+                    "Un archivo JAR que solo contiene las propiedades de configuración.",
+                    "Un archivo JAR que es demasiado grande y debe ser optimizado."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "La ofuscación es un proceso diferente y no está relacionado con el concepto de 'fat JAR'.",
+                    "Correcto. Esto permite que la aplicación se ejecute de forma autónoma con un simple comando `java -jar`, ya que no necesita un servidor de aplicaciones externo ni dependencias en el classpath.",
+                    "Un 'fat JAR' es un artefacto completo y ejecutable, no solo un archivo de configuración.",
+                    "Aunque puede ser grande, el término 'fat' se refiere a su contenido completo, no a un problema de tamaño."
+                ]
+            },
+            {
+                "question": "¿Cuál es el propósito de la anotación `@ConditionalOnClass`?",
+                "options": [
+                    "Para crear un bean solo si otra clase de bean específica ya ha sido creada.",
+                    "Para cargar una clase de configuración solo si una clase específica está presente en el classpath.",
+                    "Para indicar que una clase es una clase de configuración.",
+                    "Para ejecutar una prueba solo si una clase está presente."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Para eso se usaría `@ConditionalOnBean`. `@ConditionalOnClass` se basa en la presencia de una clase en el classpath.",
+                    "Correcto. Es un pilar de la auto-configuración de Spring Boot, permitiendo que la configuración se active solo cuando las bibliotecas necesarias están disponibles.",
+                    "Para eso se usa la anotación `@Configuration`.",
+                    "Las condiciones en las pruebas se manejan con anotaciones como `@EnabledIf` o asunciones de JUnit 5, no con anotaciones de configuración de Spring."
+                ]
+            },
+            {
+                "question": "Si tienes `application.properties` y `application.yml` en el mismo directorio, ¿cuál se utilizará?",
+                "options": [
+                    "Se fusionarán ambas, con las propiedades de `yml` teniendo mayor precedencia.",
+                    "La aplicación no se iniciará y lanzará un error de configuración ambigua.",
+                    "Se utilizará el archivo `application.properties` y se ignorará `application.yml`.",
+                    "Se utilizará el archivo `application.yml` y se ignorará `application.properties`."
+                ],
+                "correct": 2,
+                "rationales": [
+                    "Spring Boot no fusiona archivos con diferentes formatos; elige uno sobre el otro.",
+                    "Spring Boot tiene reglas claras de precedencia y no falla en este escenario.",
+                    "Correcto. El formato `.properties` tiene mayor precedencia sobre el formato `.yml`.",
+                    "La precedencia es al revés; `.properties` tiene prioridad."
+                ]
+            },
+            {
+                "question": "¿Qué hace la anotación `@ConfigurationProperties`?",
+                "options": [
+                    "Inyecta un único valor de propiedad en un campo.",
+                    "Vincula y valida un grupo de propiedades externas a un objeto POJO.",
+                    "Define un bean que solo se creará si una propiedad específica está presente.",
+                    "Especifica la ubicación de un archivo de propiedades para cargar."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Para inyectar un único valor se utiliza `@Value`. `@ConfigurationProperties` es para mapear un grupo de propiedades.",
+                    "Correcto. Permite un manejo de la configuración fuertemente tipado, donde un prefijo (ej. `app.datasource`) se mapea a los campos de una clase.",
+                    "Para eso se usaría `@ConditionalOnProperty`.",
+                    "Para especificar una ubicación se usa `@PropertySource`."
+                ]
+            },
+            {
+                "question": "En una prueba de Spring Boot, ¿cuál es la diferencia entre `@MockBean` y `@Mock`?",
+                "options": [
+                    "No hay diferencia, son alias.",
+                    "`@Mock` es de Mockito y crea un mock simple. `@MockBean` es de Spring Boot y reemplaza un bean existente en el ApplicationContext con un mock.",
+                    "`@MockBean` solo funciona con servicios, mientras que `@Mock` puede mockear cualquier objeto.",
+                    "`@Mock` requiere configuración XML, mientras que `@MockBean` funciona con anotaciones."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "No son alias; provienen de diferentes bibliotecas y tienen propósitos distintos en el contexto de las pruebas de Spring.",
+                    "Correcto. `@MockBean` es para pruebas de integración donde necesitas que el contexto de Spring utilice tu mock en lugar del bean real, mientras que `@Mock` es para pruebas unitarias donde no hay contexto de Spring.",
+                    "`@MockBean` puede reemplazar cualquier tipo de bean en el contexto, no solo servicios.",
+                    "Ambas son anotaciones y se usan en configuraciones basadas en Java. `@Mock` es parte de Mockito y no depende de Spring."
+                ]
+            },
+            {
+                "question": "¿Cómo se puede cambiar el puerto del servidor embebido en una aplicación Spring Boot?",
+                "options": [
+                    "Solo se puede hacer programáticamente a través de la clase `SpringApplication`.",
+                    "Estableciendo la propiedad `server.port` en `application.properties`.",
+                    "Modificando un archivo `server.xml` dentro del JAR.",
+                    "Añadiendo una dependencia `spring-boot-starter-port-config`."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Aunque es posible hacerlo programáticamente, la forma más común y recomendada es a través de la configuración externa.",
+                    "Correcto. Esta es la forma estándar de configurar el puerto, por ejemplo: `server.port=8090`.",
+                    "Spring Boot abstrae la configuración del servidor embebido; no necesitas editar archivos de configuración específicos del servidor como `server.xml` de Tomcat.",
+                    "No existe tal dependencia starter; la configuración del puerto es una propiedad básica del sistema."
+                ]
+            },
+            {
+                "question": "¿Qué es Spring Initializr?",
+                "options": [
+                    "Una herramienta de línea de comandos para compilar proyectos de Spring Boot.",
+                    "Una aplicación web que genera la estructura básica de un proyecto de Spring Boot con las dependencias deseadas.",
+                    "La clase principal que se usa para iniciar una aplicación Spring Boot.",
+                    "Una biblioteca para inicializar la base de datos al arrancar."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "La compilación se realiza con Maven o Gradle. Spring Initializr ayuda a crear la estructura inicial del proyecto.",
+                    "Correcto. Permite seleccionar la versión de Boot, el lenguaje, el sistema de construcción y las dependencias starter iniciales para generar un proyecto listo para importar.",
+                    "La aplicación se inicia con `SpringApplication.run()`, no con Spring Initializr.",
+                    "La inicialización de la base de datos se maneja a través de mecanismos como `schema.sql` y `data.sql`, o herramientas como Flyway/Liquibase."
+                ]
+            },
+            {
+                "question": "¿Qué anotación se usa para programar una tarea para que se ejecute a intervalos fijos?",
+                "options": [
+                    "`@Cron`",
+                    "`@Scheduled`",
+                    "`@Task`",
+                    "`@Runnable`"
+                ],
+                "correct": 1,
+                "rationales": [
+                    "No existe la anotación `@Cron`. La expresión cron se pasa como un atributo a la anotación correcta.",
+                    "Correcto. Junto con la anotación `@EnableScheduling`, `@Scheduled` se puede usar en un método para ejecutarlo periódicamente, por ejemplo: `@Scheduled(fixedRate = 5000)`.",
+                    "No existe una anotación `@Task` para la programación de tareas en Spring.",
+                    "`Runnable` es una interfaz de Java para tareas ejecutables, no una anotación de Spring para programación."
+                ]
+            },
+            {
+                "question": "Si se incluye `spring-boot-starter-security` en las dependencias, ¿qué sucede por defecto?",
+                "options": [
+                    "No sucede nada hasta que se configure explícitamente una clase `WebSecurityConfigurerAdapter`.",
+                    "Todos los endpoints de la aplicación se aseguran con autenticación básica HTTP.",
+                    "Solo los endpoints de Actuator se aseguran.",
+                    "La aplicación no se iniciará hasta que se proporcione un usuario y una contraseña en `application.properties`."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Spring Boot Security aplica una configuración de seguridad por defecto ('auto-configuración') tan pronto como está en el classpath.",
+                    "Correcto. Se crea un usuario 'user' con una contraseña aleatoria impresa en la consola, y se protegen todos los endpoints requiriendo autenticación.",
+                    "Por defecto, todos los endpoints de la aplicación, incluidos los de la aplicación y los de Actuator, están asegurados.",
+                    "La aplicación se inicia con un usuario y contraseña predeterminados; no es necesario configurarlos para que arranque."
+                ]
+            },
+            {
+                "question": "¿Qué hace la anotación `@Transient` de JPA?",
+                "options": [
+                    "Marca un campo para que sea de solo lectura.",
+                    "Indica que un campo de una entidad no debe ser persistido en la base de datos.",
+                    "Especifica que el campo debe cargarse de forma perezosa (lazy).",
+                    "Asegura que el campo se actualice con la fecha y hora actual cada vez que se modifica la entidad."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Para hacer un campo de solo lectura en la base de datos, se usaría `updatable = false` en la anotación `@Column`.",
+                    "Correcto. Es útil para campos calculados o temporales que forman parte del objeto Java pero no corresponden a una columna de la tabla.",
+                    "La carga perezosa se controla con el atributo `fetch` en las anotaciones de relación como `@ManyToOne(fetch = FetchType.LAZY)`.",
+                    "Para eso se usarían anotaciones como `@UpdateTimestamp` de Hibernate."
+                ]
+            },
+            {
+                "question": "¿Cómo se puede crear un `CommandLineRunner` en Spring Boot?",
+                "options": [
+                    "Heredando de la clase `CommandLineRunner`.",
+                    "Implementando la interfaz `CommandLineRunner` y registrando la clase como un bean de Spring.",
+                    "Anotando cualquier método con `@CommandLineRunner`.",
+                    "Configurando la propiedad `spring.main.runner` en `application.properties`."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "`CommandLineRunner` es una interfaz, no una clase, por lo que se debe implementar.",
+                    "Correcto. El método `run(String... args)` se ejecutará automáticamente después de que se inicie el contexto de la aplicación, lo que es útil para tareas de inicialización.",
+                    "No existe tal anotación; el mecanismo se basa en la implementación de la interfaz.",
+                    "No existe tal propiedad; Spring Boot detecta automáticamente los beans que implementan la interfaz."
+                ]
+            },
+            {
+                "question": "¿Cuál es la diferencia principal entre `@RestController` y `@Controller`?",
+                "options": [
+                    "`@Controller` es para aplicaciones de una sola página (SPA), mientras que `@RestController` es para aplicaciones tradicionales.",
+                    "`@RestController` combina `@Controller` y `@ResponseBody`, eliminando la necesidad de anotar cada método con `@ResponseBody`.",
+                    "`@Controller` no puede manejar solicitudes POST, mientras que `@RestController` sí.",
+                    "Solo los `@RestController` pueden ser detectados por el escaneo de componentes."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Ambas pueden ser usadas en cualquier tipo de aplicación web. La diferencia radica en el tipo de respuesta.",
+                    "Correcto. Es una anotación de conveniencia para servicios REST, donde el valor de retorno del método se escribe directamente en el cuerpo de la respuesta.",
+                    "Ambas pueden manejar todo tipo de solicitudes HTTP (GET, POST, PUT, DELETE, etc.) a través de las anotaciones de mapeo correspondientes.",
+                    "Ambas son especializaciones de `@Component`, por lo que ambas son detectadas por `@ComponentScan`."
+                ]
+            },
+            {
+                "question": "¿Qué dependencia se necesita para usar `JdbcTemplate` en Spring Boot?",
+                "options": [
+                    "`spring-boot-starter-web`",
+                    "`spring-boot-starter-jdbc`",
+                    "`spring-boot-starter-data-jpa`",
+                    "`spring-boot-starter-actuator`"
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Este starter es para aplicaciones web y no incluye dependencias de acceso a datos JDBC.",
+                    "Correcto. Este starter proporciona `JdbcTemplate` y una gestión de `DataSource` auto-configurada, simplificando el acceso a bases de datos con JDBC.",
+                    "Aunque `data-jpa` también incluye `spring-boot-starter-jdbc` como dependencia transitiva, la respuesta más directa y mínima es `spring-boot-starter-jdbc`.",
+                    "Este starter es para monitoreo y gestión, no para acceso a datos."
+                ]
+            },
+            {
+                "question": "¿Cómo se define un bean personalizado en una configuración de Spring Boot?",
+                "options": [
+                    "Anotando una clase con `@Bean`.",
+                    "Dentro de una clase anotada con `@Configuration`, creando un método anotado con `@Bean` que devuelve una instancia del objeto.",
+                    "Simplemente creando una clase `public` con un constructor sin argumentos.",
+                    "Agregando el nombre completo de la clase a un archivo `beans.txt`."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "La anotación `@Bean` se aplica a métodos dentro de una clase de configuración, no a la clase misma.",
+                    "Correcto. El objeto devuelto por el método será registrado como un bean en el contenedor de Spring.",
+                    "Para que una clase se convierta en un bean, debe ser declarada explícitamente con `@Bean` o detectada a través del escaneo de componentes (ej. `@Component`).",
+                    "Spring Boot favorece la configuración basada en Java sobre archivos de configuración de texto personalizados."
+                ]
+            },
+            {
+                "question": "¿Qué hace `@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)`?",
+                "options": [
+                    "Deshabilita por completo la capa web para la prueba.",
+                    "Inicia un servidor web embebido en un puerto aleatorio disponible.",
+                    "Mockea la capa web sin iniciar un servidor real.",
+                    "Usa el puerto configurado en `application.properties` para la prueba."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Para deshabilitar la capa web se usaría `WebEnvironment.NONE`.",
+                    "Correcto. Esto es útil para pruebas de integración que necesitan un servidor real, evitando conflictos de puertos si se ejecutan varias pruebas en paralelo.",
+                    "Para mockear la capa web se usaría `WebEnvironment.MOCK` (que es el predeterminado) o la anotación `@WebMvcTest`.",
+                    "Para usar el puerto configurado se usaría `WebEnvironment.DEFINED_PORT`."
+                ]
+            },
+            {
+                "question": "¿Qué es la inyección de dependencias (DI)?",
+                "options": [
+                    "Un patrón donde un objeto crea sus propias dependencias.",
+                    "Un patrón en el que un objeto recibe sus dependencias de una fuente externa (como el contenedor de Spring) en lugar de crearlas él mismo.",
+                    "Una forma de inyectar código SQL en una aplicación.",
+                    "El proceso de descargar dependencias de Maven o Gradle."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Esto es lo contrario de DI. Con DI, las dependencias son proporcionadas externamente.",
+                    "Correcto. Esto promueve el bajo acoplamiento y facilita las pruebas, ya que las dependencias pueden ser reemplazadas fácilmente (por ejemplo, con mocks).",
+                    "Eso es inyección SQL, una vulnerabilidad de seguridad. La inyección de dependencias es un principio de diseño de software.",
+                    "La gestión de dependencias es el proceso de declarar y resolver bibliotecas, mientras que la inyección de dependencias es un patrón para cablear componentes en tiempo de ejecución."
+                ]
+            },
+            {
+                "question": "Si necesitas conectarte a dos bases de datos diferentes, ¿cómo lo configurarías en Spring Boot?",
+                "options": [
+                    "Spring Boot no puede conectarse a más de una base de datos.",
+                    "Definiendo explícitamente dos beans `DataSource`, cada uno con sus propias propiedades de configuración y marcando uno como `@Primary`.",
+                    "Simplemente añadiendo las dos cadenas de conexión en `application.properties`.",
+                    "Usando dos archivos `application.properties` diferentes."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Spring Boot es perfectamente capaz de manejar múltiples fuentes de datos, aunque requiere configuración explícita.",
+                    "Correcto. Necesitas desactivar la auto-configuración de `DataSource` y definir tus propias fuentes de datos, gestores de transacciones y gestores de entidades, usando `@Primary` para resolver ambigüedades.",
+                    "Hacer esto sin una configuración explícita de beans causaría un error, ya que Spring Boot no sabría cómo crear dos `DataSource` distintos ni cuál usar.",
+                    "Una aplicación solo carga un conjunto de propiedades a la vez. La solución implica la configuración de beans en Java, no múltiples archivos de propiedades."
+                ]
+            },
+            {
+                "question": "¿Cuál es el propósito de la interfaz `BeanPostProcessor`?",
+                "options": [
+                    "Para ejecutar lógica antes de que se cree cualquier bean.",
+                    "Para realizar acciones personalizadas justo antes y después de la inicialización de un bean.",
+                    "Para definir qué paquetes escanear en busca de beans.",
+                    "Para destruir un bean cuando el contenedor se apaga."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Para eso se usaría un `BeanFactoryPostProcessor`. `BeanPostProcessor` opera en instancias de beans.",
+                    "Correcto. Permite interceptar el proceso de creación de beans para, por ejemplo, envolver un bean en un proxy o establecer propiedades adicionales.",
+                    "Eso se hace con la anotación `@ComponentScan`.",
+                    "Para la lógica de destrucción se usa la anotación `@PreDestroy` o se implementa la interfaz `DisposableBean`."
+                ]
+            },
+            {
+                "question": "¿Qué anotación se utiliza para habilitar el soporte de caché en Spring Boot?",
+                "options": [
+                    "`@EnableCaching`",
+                    "`@UseCache`",
+                    "`@Cacheable`",
+                    "`@StartCaching`"
+                ],
+                "correct": 0,
+                "rationales": [
+                    "Correcto. Esta anotación, colocada en una clase de configuración, activa la infraestructura de caché de Spring y busca un proveedor de caché (como EhCache, Caffeine o un `ConcurrentMapCacheManager` simple).",
+                    "No existe la anotación `@UseCache` en el framework de Spring.",
+                    "`@Cacheable` se usa en un método para indicar que su resultado debe ser almacenado en caché, pero primero se debe habilitar el soporte de caché globalmente.",
+                    "No existe la anotación `@StartCaching` en el framework de Spring."
+                ]
+            },
+            {
+                "question": "¿Cómo se puede ejecutar una aplicación Spring Boot como un servicio de Windows o un daemon de Linux?",
+                "options": [
+                    "No es posible, solo se puede ejecutar desde la línea de comandos.",
+                    "Haciendo que el JAR ejecutable sea totalmente ejecutable y configurándolo con systemd/init.d o usando un wrapper.",
+                    "Se necesita un servidor de aplicaciones externo como Tomcat o JBoss.",
+                    "Añadiendo la dependencia `spring-boot-starter-service`."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Es perfectamente posible y es una práctica común para aplicaciones en producción.",
+                    "Correcto. Spring Boot puede producir un JAR 'totalmente ejecutable' que se puede enlazar simbólicamente a `/etc/init.d` o usarse en un archivo de servicio de `systemd` para gestionar su ciclo de vida.",
+                    "Una de las ventajas de Spring Boot es que no necesita un servidor de aplicaciones externo para ejecutarse.",
+                    "No existe tal starter; la funcionalidad está integrada en el plugin de Maven/Gradle."
+                ]
+            },
+            {
+                "question": "¿Qué es Spring Boot CLI?",
+                "options": [
+                    "Una interfaz de usuario web para gestionar una aplicación Spring Boot.",
+                    "Una herramienta de línea de comandos para prototipar rápidamente aplicaciones con Spring usando scripts Groovy.",
+                    "El nombre del JAR ejecutable producido por una compilación de Spring Boot.",
+                    "Un cliente para interactuar con los endpoints de Actuator."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Spring Boot CLI es una herramienta de línea de comandos, no una interfaz web.",
+                    "Correcto. Permite escribir código de aplicación mínimo (a veces en un solo archivo) y lo ejecuta, gestionando la resolución de dependencias y la configuración automáticamente.",
+                    "El JAR ejecutable es el artefacto de la aplicación; la CLI es una herramienta de desarrollo separada.",
+                    "Aunque se puede usar una herramienta de línea de comandos como `curl` para eso, Spring Boot CLI tiene un propósito diferente."
+                ]
+            },
+            {
+                "question": "¿Qué anotación se usa para manejar excepciones específicas en un controlador?",
+                "options": [
+                    "`@Error`",
+                    "`@Catch`",
+                    "`@ExceptionHandler`",
+                    "`@Throws`"
+                ],
+                "correct": 2,
+                "rationales": [
+                    "No existe una anotación `@Error` para el manejo de excepciones en Spring MVC.",
+                    "La palabra clave `catch` es de Java, pero la anotación correspondiente en Spring tiene un nombre diferente.",
+                    "Correcto. Un método anotado con `@ExceptionHandler` dentro de un `@Controller` o `@ControllerAdvice` se invocará para manejar las excepciones del tipo especificado.",
+                    "`throws` es una palabra clave de Java para declarar excepciones que un método puede lanzar, no para manejarlas."
+                ]
+            },
+            {
+                "question": "¿Cuál es el propósito de `@WebMvcTest`?",
+                "options": [
+                    "Para cargar el contexto completo de la aplicación y probar la interacción entre todos los beans.",
+                    "Para probar la capa de Spring MVC (controladores) de forma aislada, sin iniciar un servidor completo.",
+                    "Para probar la capa de persistencia con una base de datos en memoria.",
+                    "Para ejecutar pruebas de rendimiento en los endpoints web."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Para eso se usa `@SpringBootTest`. `@WebMvcTest` es más enfocado.",
+                    "Correcto. Auto-configura solo la infraestructura de Spring MVC y no escanea otros componentes como `@Service` o `@Repository`, lo que resulta en pruebas más rápidas y enfocadas.",
+                    "Para eso se usaría `@DataJpaTest`.",
+                    "Es para pruebas de funcionalidad, no de rendimiento. Para el rendimiento se usarían herramientas especializadas como JMeter o Gatling."
+                ]
+            },
+            {
+                "question": "¿Cómo se puede personalizar la página de error `/error` que proporciona Spring Boot?",
+                "options": [
+                    "No se puede personalizar; es una característica fija.",
+                    "Creando una vista estática (ej. `error.html` en `/static`) o un controlador que mapee al path `/error`.",
+                    "Configurando la propiedad `spring.error.page.path`.",
+                    "Añadiendo la dependencia `spring-boot-starter-custom-errors`."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Spring Boot es altamente personalizable, y las páginas de error son un ejemplo de ello.",
+                    "Correcto. Spring Boot buscará vistas estáticas (como `404.html` o `error.html`) o un bean `ErrorController` personalizado para renderizar las respuestas de error.",
+                    "No existe tal propiedad; la personalización se basa en convenciones sobre configuraciones.",
+                    "No existe tal starter; la funcionalidad es parte del core web."
+                ]
+            },
+            {
+                "question": "¿Qué hace `@Primary` cuando hay múltiples beans del mismo tipo?",
+                "options": [
+                    "Indica que este bean debe ser el último en ser creado.",
+                    "Le da a un bean una mayor prioridad cuando hay una ambigüedad en la inyección de dependencias, designándolo como el candidato preferido.",
+                    "Marca un bean como el único que puede ser inyectado.",
+                    "Asegura que el bean se cree en un hilo principal (primary thread)."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "El orden de creación de beans se gestiona con `@DependsOn`, no con `@Primary`.",
+                    "Correcto. Si Spring encuentra múltiples beans que coinciden con un punto de inyección, elegirá el que esté anotado con `@Primary`.",
+                    "Otros beans todavía pueden ser inyectados si se usan calificadores (`@Qualifier`), pero `@Primary` establece la opción por defecto.",
+                    "No tiene ninguna relación con la gestión de hilos."
+                ]
+            },
+            {
+                "question": "¿Cuál es el propósito de Spring Cloud en el ecosistema de Spring Boot?",
+                "options": [
+                    "Para desplegar aplicaciones Spring Boot en la nube de Amazon AWS.",
+                    "Proporciona herramientas para patrones comunes en sistemas distribuidos (ej. service discovery, circuit breakers, configuration management).",
+                    "Es una versión de Spring Boot optimizada para el almacenamiento en la nube.",
+                    "Para conectar una aplicación Spring Boot con servicios de almacenamiento en la nube como S3 o Google Cloud Storage."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Aunque se puede usar en AWS, Spring Cloud es agnóstico a la nube y proporciona herramientas para patrones de sistemas distribuidos, no para despliegue en un proveedor específico.",
+                    "Correcto. Se integra con Spring Boot para facilitar la creación de microservicios resilientes y robustos.",
+                    "Es un proyecto separado que se construye sobre Spring Boot, no una versión diferente de Boot.",
+                    "Aunque hay proyectos de Spring Cloud para la integración con proveedores específicos (como Spring Cloud AWS), el propósito general del proyecto es más amplio y se centra en los patrones de microservicios."
+                ]
+            },
+            {
+                "question": "¿Qué hace un `FailureAnalyzer`?",
+                "options": [
+                    "Analiza el código en busca de posibles fallos antes de la compilación.",
+                    "Intercepta excepciones durante el inicio de la aplicación y proporciona un mensaje de error de diagnóstico y acciones para solucionar el problema.",
+                    "Es un endpoint de Actuator para simular fallos en la aplicación.",
+                    "Una herramienta para analizar fallos de pruebas unitarias."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Es una herramienta de tiempo de ejecución, no de análisis estático.",
+                    "Correcto. Mejora la experiencia del desarrollador al proporcionar informes de fallo claros y concisos en lugar de un stack trace genérico.",
+                    "Los endpoints de Actuator son para monitoreo. `FailureAnalyzer` es para mejorar los informes de error al arranque.",
+                    "Su enfoque principal son los fallos al iniciar la aplicación, no los fallos dentro de las pruebas."
+                ]
+            },
+            {
+                "question": "¿Cómo puedes habilitar el soporte para transacciones declarativas en Spring Boot?",
+                "options": [
+                    "Añadiendo `spring-boot-starter-tx` a las dependencias.",
+                    "Anotando una clase de configuración con `@EnableTransactionManagement`.",
+                    "Está habilitado por defecto en todas las aplicaciones Spring Boot.",
+                    "Anotando cada método de servicio con `@Transaction`."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "No existe tal starter. El soporte transaccional está incluido en starters como `jdbc` o `data-jpa`.",
+                    "Correcto. Esta anotación habilita el `BeanPostProcessor` de Spring que busca beans anotados con `@Transactional` y los envuelve en un proxy transaccional.",
+                    "Aunque la auto-configuración puede configurar un `PlatformTransactionManager`, necesitas habilitar explícitamente el procesamiento de `@Transactional` con `@EnableTransactionManagement`.",
+                    "La anotación es `@Transactional`, no `@Transaction`, y requiere que el soporte esté habilitado primero."
+                ]
+            },
+            {
+                "question": "¿Qué hace la propiedad `spring.jpa.hibernate.ddl-auto`?",
+                "options": [
+                    "Define el dialecto de la base de datos que Hibernate debe usar.",
+                    "Controla si Hibernate debe generar o modificar automáticamente el esquema de la base de datos al iniciar.",
+                    "Habilita el logging de las sentencias SQL generadas por Hibernate.",
+                    "Especifica el nombre del catálogo o esquema a usar."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "El dialecto se suele auto-detectar o se puede configurar con `spring.jpa.database-platform`.",
+                    "Correcto. Valores como `create`, `update`, `validate` y `create-drop` le dicen a Hibernate cómo gestionar el esquema de la base de datos basándose en las entidades JPA.",
+                    "Para eso se usa la propiedad `spring.jpa.show-sql=true`.",
+                    "Eso se configuraría en las propiedades de la URL de la fuente de datos o con propiedades específicas del proveedor."
+                ]
+            },
+            {
+                "question": "¿Cuál es la forma recomendada de inyectar dependencias: inyección por campo, por setter o por constructor?",
+                "options": [
+                    "Inyección por campo (`@Autowired private MyService service;`), porque es la más concisa.",
+                    "Inyección por constructor, porque permite crear objetos inmutables y garantiza que las dependencias requeridas estén presentes.",
+                    "Inyección por setter, porque permite la reconfiguración y la inyección circular.",
+                    "No hay una forma recomendada; todas son igualmente válidas."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "Aunque es concisa, no se recomienda porque dificulta las pruebas unitarias y puede ocultar que una clase tiene demasiadas dependencias.",
+                    "Correcto. Es la forma más segura y clara, ya que el objeto no puede ser creado en un estado inválido (sin sus dependencias), y facilita las pruebas al no requerir un contenedor de inyección de dependencias.",
+                    "Aunque permite la inyección circular (que suele ser un signo de mal diseño), es menos segura que la inyección por constructor porque el objeto puede existir sin sus dependencias.",
+                    "El equipo de Spring y la comunidad en general recomiendan fuertemente la inyección por constructor sobre las otras formas."
+                ]
+            },
+            {
+                "question": "¿Se puede usar Spring Boot sin un servidor web embebido?",
+                "options": [
+                    "No, `spring-boot-starter` siempre incluye un servidor web.",
+                    "Sí, excluyendo las dependencias web y no usando `spring-boot-starter-web` se puede crear una aplicación de consola o de procesamiento por lotes.",
+                    "Sí, pero se debe configurar un `ApplicationContext` manualmente.",
+                    "No, la anotación `@SpringBootApplication` requiere un entorno web."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "El starter base (`spring-boot-starter`) no incluye un servidor web. Este solo se añade si incluyes un starter web como `spring-boot-starter-web`.",
+                    "Correcto. Spring Boot es un framework versátil que puede ser usado para todo tipo de aplicaciones, no solo aplicaciones web.",
+                    "No es necesario. Spring Boot seguirá gestionando el ciclo de vida del `ApplicationContext` incluso en una aplicación que no sea web.",
+                    "La anotación `@SpringBootApplication` no tiene una dependencia estricta de un entorno web."
+                ]
+            },
+            {
+                "question": "¿Qué es un `banner.txt` en una aplicación Spring Boot?",
+                "options": [
+                    "Un archivo que contiene texto legal que debe mostrarse en la web.",
+                    "Un archivo de texto o imagen que se muestra en la consola al iniciar la aplicación.",
+                    "El archivo que define los endpoints de Actuator.",
+                    "Un archivo de log obligatorio para el seguimiento de la aplicación."
+                ],
+                "correct": 1,
+                "rationales": [
+                    "No tiene una connotación legal; es una característica cosmética.",
+                    "Correcto. Si se coloca un archivo `banner.txt` en el classpath, su contenido se imprimirá al arrancar, permitiendo personalizar la pantalla de inicio.",
+                    "Los endpoints de Actuator se configuran mediante propiedades, no a través de un archivo de texto.",
+                    "La configuración de logs se gestiona a través de un framework de logging como Logback o Log4j2, no con un `banner.txt`."
+                ]
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz');
+
+        quizData.forEach((data, index) => {
+            // Create question block
+            const questionBlock = document.createElement('div');
+            questionBlock.className = 'question-block';
+            questionBlock.id = `q${index}`;
+
+            // Create question text
+            const questionText = document.createElement('p');
+            questionText.className = 'question-text';
+            questionText.textContent = `${index + 1}. ${data.question}`;
+            questionBlock.appendChild(questionText);
+
+            // Create options container
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'options-container';
+
+            data.options.forEach((optionText, optionIndex) => {
+                const option = document.createElement('label');
+                option.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question${index}`;
+                radio.value = optionIndex;
+                
+                option.appendChild(radio);
+                option.appendChild(document.createTextNode(optionText));
+                optionsContainer.appendChild(option);
+            });
+            questionBlock.appendChild(optionsContainer);
+            
+            // Create feedback container
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            data.rationales.forEach((rationaleText, rationaleIndex) => {
+                const rationaleDiv = document.createElement('div');
+                rationaleDiv.className = 'rationale';
+                rationaleDiv.classList.add(rationaleIndex === data.correct ? 'correct' : 'incorrect');
+                
+                const optionTextNode = document.createElement('span');
+                optionTextNode.textContent = data.options[rationaleIndex];
+                
+                const rationaleTextNode = document.createElement('span');
+                rationaleTextNode.className = 'rationale-text';
+                rationaleTextNode.textContent = rationaleText;
+                
+                rationaleDiv.appendChild(optionTextNode);
+                rationaleDiv.appendChild(document.createElement('br'));
+                rationaleDiv.appendChild(rationaleTextNode);
+                feedback.appendChild(rationaleDiv);
+            });
+            questionBlock.appendChild(feedback);
+
+            // Create reveal button
+            const revealBtn = document.createElement('button');
+            revealBtn.className = 'reveal-btn';
+            revealBtn.textContent = 'Revelar Respuesta';
+            revealBtn.onclick = () => {
+                if (feedback.style.display === 'none' || feedback.style.display === '') {
+                    feedback.style.display = 'block';
+                    revealBtn.textContent = 'Ocultar Respuesta';
+                } else {
+                    feedback.style.display = 'none';
+                    revealBtn.textContent = 'Revelar Respuesta';
+                }
+            };
+            questionBlock.appendChild(revealBtn);
+
+            quizContainer.appendChild(questionBlock);
+        });
+    </script>
+</body>
+</html>
